@@ -16,6 +16,9 @@ namespace InvoiceApp
         public FrmSelectCustomer()
         {
             InitializeComponent();
+
+            dgvCustomers.CellDoubleClick += dgvCustomers_CellDoubleClick;
+            dgvCustomers.KeyDown += dgvCustomers_KeyDown;
         }
 
         private void LoadCustomers(string searchText = "")
@@ -41,25 +44,7 @@ namespace InvoiceApp
 
         private void btnSelect_Click(object sender, EventArgs e)
         {
-            if (dgvCustomers.CurrentRow == null)
-            {
-                MessageBox.Show("لطفاً یک مشتری انتخاب کنید.");
-                return;
-            }
-
-            int id = Convert.ToInt32(
-                dgvCustomers.CurrentRow.Cells["Id"].Value);
-
-            string firstName =
-                dgvCustomers.CurrentRow.Cells["FirstName"].Value?.ToString() ?? "";
-
-            string lastName =
-                dgvCustomers.CurrentRow.Cells["LastName"].Value?.ToString() ?? "";
-
-            SelectedCustomer = new Customer(id, firstName, lastName);
-
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            SelectCurrentCustomer();
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
@@ -72,6 +57,42 @@ namespace InvoiceApp
         {
             this.DialogResult= DialogResult.Cancel;
             this.Close();
+        }
+
+        private void SelectCurrentCustomer()
+        {
+            if (dgvCustomers.CurrentRow == null)
+                return;
+
+            Customer customer =
+                dgvCustomers.CurrentRow.DataBoundItem as Customer;
+
+            if (customer == null)
+                return;
+
+            SelectedCustomer = customer;
+
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+
+        private void dgvCustomers_CellDoubleClick(object sender,DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            SelectCurrentCustomer();
+        }
+
+        private void dgvCustomers_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+
+                SelectCurrentCustomer();
+            }
         }
     }
 }

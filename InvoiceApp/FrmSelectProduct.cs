@@ -17,7 +17,11 @@ namespace InvoiceApp
         private List<Product> products;
         public FrmSelectProduct()
         {
+
             InitializeComponent();
+            dgvProducts.CellDoubleClick += dgvProducts_CellDoubleClick;
+            dgvProducts.KeyDown += dgvProducts_KeyDown;
+
         }
 
         private void LoadProducts()
@@ -58,23 +62,7 @@ namespace InvoiceApp
 
         private void btnSelect_Click(object sender, EventArgs e)
         {
-            if (dgvProducts.CurrentRow == null)
-            {
-                MessageBox.Show("لطفاً یک کالا انتخاب کنید.");
-                return;
-            }
-
-            SelectedProductId =
-                Convert.ToInt32(dgvProducts.CurrentRow.Cells["Id"].Value);
-
-            SelectedProductName =
-                dgvProducts.CurrentRow.Cells["Name"].Value.ToString();
-
-            SelectedProductPrice =
-                Convert.ToDecimal(dgvProducts.CurrentRow.Cells["Price"].Value);
-
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            SelectCurrentProduct();
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -98,6 +86,41 @@ namespace InvoiceApp
             }
 
             dgvProducts.DataSource = filteredProducts;
+
+        }
+
+        private void SelectCurrentProduct()
+        {
+            if (dgvProducts.CurrentRow == null)
+                return;
+
+            DataGridViewRow row = dgvProducts.CurrentRow;
+
+            SelectedProductId = Convert.ToInt32(row.Cells["Id"].Value);
+            SelectedProductName = row.Cells["Name"].Value.ToString();
+            SelectedProductPrice = Convert.ToDecimal(row.Cells["Price"].Value);
+
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+
+        private void dgvProducts_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            SelectCurrentProduct();
+        }
+
+        private void dgvProducts_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+
+                SelectCurrentProduct();
+            }
         }
     }
 }

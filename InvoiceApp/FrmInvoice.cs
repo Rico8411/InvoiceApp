@@ -215,6 +215,19 @@ namespace InvoiceApp
                     );
                 }
 
+                try
+                {
+                    new AuditLogRepository().Write(
+                        "CREATE", "Invoices", invoiceId,
+                        "ثبت فاکتور شماره " + txtInvoiceNumber.Text + " برای مشتری " + txtCustomer.Text,
+                        null, "Total=" + txtTotalAmount.Text,
+                        CurrentUser.User.Id, CurrentUser.User.Username);
+                }
+                catch (Exception logEx)
+                {
+                    MessageBox.Show("فاکتور ثبت شد اما ثبت لاگ با خطا مواجه شد: " + logEx.Message);
+                }
+
                 MessageBox.Show("فاکتور با موفقیت ثبت شد.");
             }
             catch (Exception ex)
@@ -497,6 +510,11 @@ namespace InvoiceApp
                 return;
 
             dgvInvoiceItems.BeginEdit(true);
+        }
+
+        private void dgvInvoiceItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }
