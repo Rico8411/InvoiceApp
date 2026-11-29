@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -13,6 +13,11 @@ namespace InvoiceApp
         private ComboBox role;
         private Button add, toggle;
         private DataGridView grid;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colUsername;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colFullName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colRole;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn colIsActive;
         private ContextMenuStrip userMenu;
         private ToolStripMenuItem editMenu, toggleMenu;
 
@@ -31,6 +36,11 @@ namespace InvoiceApp
             this.add = new System.Windows.Forms.Button();
             this.toggle = new System.Windows.Forms.Button();
             this.grid = new System.Windows.Forms.DataGridView();
+            this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUsername = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colFullName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colRole = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colIsActive = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.userMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.editMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.toggleMenu = new System.Windows.Forms.ToolStripMenuItem();
@@ -142,7 +152,34 @@ namespace InvoiceApp
             // grid
             // 
             this.grid.AllowUserToAddRows = false;
+            this.grid.AutoGenerateColumns = false;
             this.grid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.colId.Name = "colId";
+            this.colId.DataPropertyName = "Id";
+            this.colId.HeaderText = "شناسه";
+            this.colId.FillWeight = 8F;
+            this.colId.MinimumWidth = 55;
+            this.colUsername.Name = "colUsername";
+            this.colUsername.DataPropertyName = "Username";
+            this.colUsername.HeaderText = "نام کاربری";
+            this.colUsername.FillWeight = 22F;
+            this.colUsername.MinimumWidth = 95;
+            this.colFullName.Name = "colFullName";
+            this.colFullName.DataPropertyName = "FullName";
+            this.colFullName.HeaderText = "نام کامل";
+            this.colFullName.FillWeight = 30F;
+            this.colFullName.MinimumWidth = 120;
+            this.colRole.Name = "colRole";
+            this.colRole.DataPropertyName = "Role";
+            this.colRole.HeaderText = "نقش";
+            this.colRole.FillWeight = 15F;
+            this.colRole.MinimumWidth = 70;
+            this.colIsActive.Name = "colIsActive";
+            this.colIsActive.DataPropertyName = "IsActive";
+            this.colIsActive.HeaderText = "وضعیت";
+            this.colIsActive.FillWeight = 15F;
+            this.colIsActive.MinimumWidth = 65;
+            this.grid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colId, this.colUsername, this.colFullName, this.colRole, this.colIsActive });
             this.grid.ColumnHeadersHeight = 29;
             this.grid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grid.Location = new System.Drawing.Point(0, 155);

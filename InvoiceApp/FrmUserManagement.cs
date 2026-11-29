@@ -30,15 +30,6 @@ namespace InvoiceApp
         private void LoadUsers()
         {
             grid.DataSource = new UserRepository().GetUsers();
-            if (grid.Columns["Id"] != null) grid.Columns["Id"].HeaderText = "شناسه";
-            if (grid.Columns["Username"] != null) grid.Columns["Username"].HeaderText = "نام کاربری";
-            if (grid.Columns["FullName"] != null) grid.Columns["FullName"].HeaderText = "نام کامل";
-            if (grid.Columns["Role"] != null) grid.Columns["Role"].HeaderText = "نقش";
-            if (grid.Columns["IsActive"] != null)
-            {
-                grid.Columns["IsActive"].HeaderText = "وضعیت";
-                grid.Columns["IsActive"].FillWeight = 10;
-            }
         }
 
         private User SelectedUser()
