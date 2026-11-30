@@ -47,6 +47,18 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CurrentUser.cs" />
+    <Compile Include="FrmCustomerManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCustomerManagement.Designer.cs">
+      <DependentUpon>FrmCustomerManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmProductManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmProductManagement.Designer.cs">
+      <DependentUpon>FrmProductManagement.cs</DependentUpon>
+    </Compile>
     <Compile Include="Security\PasswordHasher.cs" />
     <Compile Include="DataAccess\UserRepository.cs" />
     <Compile Include="DataAccess\AuditLogRepository.cs" />
@@ -125,6 +137,9 @@
     <Compile Include="Models\Product.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FrmCustomerManagement.resx">
+      <DependentUpon>FrmCustomerManagement.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmInvoice.resx">
       <DependentUpon>FrmInvoice.cs</DependentUpon>
     </EmbeddedResource>
@@ -136,6 +151,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmMainMenu.resx">
       <DependentUpon>FrmMainMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmProductManagement.resx">
+      <DependentUpon>FrmProductManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmSelectCustomer.resx">
       <DependentUpon>FrmSelectCustomer.cs</DependentUpon>

@@ -35,11 +35,11 @@ namespace InvoiceApp
             this.btnInvoices = new System.Windows.Forms.Button();
             this.btnProducts = new System.Windows.Forms.Button();
             this.btnCustomers = new System.Windows.Forms.Button();
-            this.lblFooter = new System.Windows.Forms.Label();
-            this.lblUser = new System.Windows.Forms.Label();
-            this.btnLogout = new System.Windows.Forms.Button();
-            this.btnAudit = new System.Windows.Forms.Button();
             this.btnUsers = new System.Windows.Forms.Button();
+            this.btnAudit = new System.Windows.Forms.Button();
+            this.btnLogout = new System.Windows.Forms.Button();
+            this.lblUser = new System.Windows.Forms.Label();
+            this.lblFooter = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
             this.pnlContent.SuspendLayout();
             this.SuspendLayout();
@@ -178,42 +178,10 @@ namespace InvoiceApp
             this.btnCustomers.TabIndex = 3;
             this.btnCustomers.Text = "♙  مدیریت مشتریان";
             this.btnCustomers.UseVisualStyleBackColor = false;
+            this.btnCustomers.Click += new System.EventHandler(this.btnCustomers_Click);
             // 
-            // lblUser
-            this.lblUser.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblUser.ForeColor = System.Drawing.Color.FromArgb(22, 40, 68);
-            this.lblUser.Location = new System.Drawing.Point(25, 15);
-            this.lblUser.Name = "lblUser";
-            this.lblUser.Size = new System.Drawing.Size(410, 28);
-            this.lblUser.TabIndex = 5;
-            this.lblUser.Text = "کاربر: نام کاربر (نقش)";
-            this.lblUser.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // btnLogout
-            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(255, 245, 245);
-            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogout.FlatAppearance.BorderSize = 0;
-            this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(160, 45, 45);
-            this.btnLogout.Location = new System.Drawing.Point(445, 12);
-            this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(90, 32);
-            this.btnLogout.TabIndex = 6;
-            this.btnLogout.Text = "خروج";
-            this.btnLogout.UseVisualStyleBackColor = false;
-            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-            // btnAudit
-            this.btnAudit.BackColor = System.Drawing.Color.White;
-            this.btnAudit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAudit.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.btnAudit.Location = new System.Drawing.Point(85, 365);
-            this.btnAudit.Name = "btnAudit";
-            this.btnAudit.Size = new System.Drawing.Size(390, 55);
-            this.btnAudit.TabIndex = 7;
-            this.btnAudit.Text = "گزارش فعالیت کاربران";
-            this.btnAudit.UseVisualStyleBackColor = false;
-            this.btnAudit.Click += new System.EventHandler(this.btnAudit_Click);
             // btnUsers
+            // 
             this.btnUsers.BackColor = System.Drawing.Color.White;
             this.btnUsers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUsers.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
@@ -224,7 +192,47 @@ namespace InvoiceApp
             this.btnUsers.Text = "مدیریت کاربران";
             this.btnUsers.UseVisualStyleBackColor = false;
             this.btnUsers.Click += new System.EventHandler(this.btnUsers_Click);
-            //
+            // 
+            // btnAudit
+            // 
+            this.btnAudit.BackColor = System.Drawing.Color.White;
+            this.btnAudit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAudit.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnAudit.Location = new System.Drawing.Point(85, 365);
+            this.btnAudit.Name = "btnAudit";
+            this.btnAudit.Size = new System.Drawing.Size(390, 55);
+            this.btnAudit.TabIndex = 7;
+            this.btnAudit.Text = "گزارش فعالیت کاربران";
+            this.btnAudit.UseVisualStyleBackColor = false;
+            this.btnAudit.Click += new System.EventHandler(this.btnAudit_Click);
+            // 
+            // btnLogout
+            // 
+            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
+            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogout.FlatAppearance.BorderSize = 0;
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(45)))), ((int)(((byte)(45)))));
+            this.btnLogout.Location = new System.Drawing.Point(445, 12);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(90, 32);
+            this.btnLogout.TabIndex = 6;
+            this.btnLogout.Text = "خروج";
+            this.btnLogout.UseVisualStyleBackColor = false;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // lblUser
+            // 
+            this.lblUser.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(40)))), ((int)(((byte)(68)))));
+            this.lblUser.Location = new System.Drawing.Point(25, 15);
+            this.lblUser.Name = "lblUser";
+            this.lblUser.Size = new System.Drawing.Size(410, 28);
+            this.lblUser.TabIndex = 5;
+            this.lblUser.Text = "کاربر: نام کاربر (نقش)";
+            this.lblUser.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
             // lblFooter
             // 
             this.lblFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
